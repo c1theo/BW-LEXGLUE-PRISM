@@ -1,0 +1,817 @@
+{
+  "benchmark_suite": "BW-LEXGLUE-PRISM: Official ACL 2022 LexGLUE Commercial Contract, EU Consumer ToS & Supreme Court Legal AI Suite",
+  "hardware": "Local NVIDIA GeForce RTX 4060 Laptop GPU + CPU + Free Colab T4 GPU ($0.00 paid cloud spend)",
+  "suites": {
+    "unfair_tos": {
+      "task_type": "multilabel",
+      "num_classes": 8,
+      "n_train": 5477,
+      "n_val": 2275,
+      "n_test": 1607,
+      "prism_params": {
+        "base_models": [
+          "TFIDF-Linear",
+          "Legal-BERT",
+          "RoBERTa-base",
+          "BGE-base"
+        ],
+        "temps": [
+          1.0,
+          1.0,
+          1.1454,
+          1.0
+        ],
+        "weights": [
+          0.2671,
+          0.3502,
+          0.206,
+          0.1767
+        ],
+        "t_pool": 1.0,
+        "thresholds": [
+          0.23,
+          0.5,
+          0.46,
+          0.65,
+          0.8,
+          0.34,
+          0.45,
+          0.7
+        ]
+      },
+      "metrics": {
+        "TFIDF-Linear": {
+          "micro_f1": 0.9454,
+          "macro_f1": 0.7244,
+          "unfair8_micro_f1": 0.6754,
+          "unfair8_macro_f1": 0.6933,
+          "accuracy": 0.9428,
+          "any_unfair_f1": 0.7214,
+          "ece": 0.00302,
+          "brier": 0.00608,
+          "nll": 0.02332,
+          "selective": {
+            "aurc": 0.00556,
+            "acc_at_70": 0.9973,
+            "acc_at_80": 0.9953,
+            "acc_at_90": 0.9799,
+            "acc_at_95": 0.9659
+          }
+        },
+        "Legal-BERT": {
+          "micro_f1": 0.9586,
+          "macro_f1": 0.8377,
+          "unfair8_micro_f1": 0.7989,
+          "unfair8_macro_f1": 0.8199,
+          "accuracy": 0.9546,
+          "any_unfair_f1": 0.8362,
+          "ece": 0.00442,
+          "brier": 0.0047,
+          "nll": 0.01982,
+          "selective": {
+            "aurc": 0.00612,
+            "acc_at_70": 0.9964,
+            "acc_at_80": 0.9922,
+            "acc_at_90": 0.9862,
+            "acc_at_95": 0.9738
+          }
+        },
+        "RoBERTa-base": {
+          "micro_f1": 0.9543,
+          "macro_f1": 0.8006,
+          "unfair8_micro_f1": 0.7692,
+          "unfair8_macro_f1": 0.7784,
+          "accuracy": 0.9508,
+          "any_unfair_f1": 0.8262,
+          "ece": 0.00352,
+          "brier": 0.00548,
+          "nll": 0.0232,
+          "selective": {
+            "aurc": 0.00708,
+            "acc_at_70": 0.9911,
+            "acc_at_80": 0.9907,
+            "acc_at_90": 0.9834,
+            "acc_at_95": 0.9731
+          }
+        },
+        "BGE-base": {
+          "micro_f1": 0.9602,
+          "macro_f1": 0.8295,
+          "unfair8_micro_f1": 0.7887,
+          "unfair8_macro_f1": 0.8106,
+          "accuracy": 0.9571,
+          "any_unfair_f1": 0.8364,
+          "ece": 0.00225,
+          "brier": 0.00492,
+          "nll": 0.0223,
+          "selective": {
+            "aurc": 0.00815,
+            "acc_at_70": 0.9929,
+            "acc_at_80": 0.9907,
+            "acc_at_90": 0.9813,
+            "acc_at_95": 0.9758
+          }
+        },
+        "Ablation-RawProbAvg": {
+          "micro_f1": 0.9626,
+          "macro_f1": 0.8429,
+          "unfair8_micro_f1": 0.8055,
+          "unfair8_macro_f1": 0.8254,
+          "accuracy": 0.9596,
+          "any_unfair_f1": 0.8529,
+          "ece": 0.00321,
+          "brier": 0.00445,
+          "nll": 0.01861,
+          "selective": {
+            "aurc": 0.00542,
+            "acc_at_70": 0.9964,
+            "acc_at_80": 0.993,
+            "acc_at_90": 0.9882,
+            "acc_at_95": 0.9784
+          }
+        },
+        "BW-LEXGLUE-PRISM": {
+          "micro_f1": 0.9639,
+          "macro_f1": 0.8589,
+          "unfair8_micro_f1": 0.8103,
+          "unfair8_macro_f1": 0.8435,
+          "accuracy": 0.9614,
+          "any_unfair_f1": 0.8431,
+          "ece": 0.00241,
+          "brier": 0.00432,
+          "nll": 0.01789,
+          "selective": {
+            "aurc": 0.00383,
+            "acc_at_70": 0.9973,
+            "acc_at_80": 0.9938,
+            "acc_at_90": 0.9869,
+            "acc_at_95": 0.9817
+          }
+        }
+      },
+      "prism_fixed_050_ablation": {
+        "micro_f1": 0.9636,
+        "macro_f1": 0.8457,
+        "unfair8_micro_f1": 0.808,
+        "unfair8_macro_f1": 0.8286,
+        "accuracy": 0.9614,
+        "any_unfair_f1": 0.8431,
+        "ece": 0.00241,
+        "brier": 0.00432,
+        "nll": 0.01789,
+        "selective": {
+          "aurc": 0.00383,
+          "acc_at_70": 0.9973,
+          "acc_at_80": 0.9938,
+          "acc_at_90": 0.9869,
+          "acc_at_95": 0.9817
+        }
+      },
+      "paired_significance_vs_prism": {
+        "TFIDF-Linear": {
+          "mcnemar_wins": 43,
+          "mcnemar_losses": 13,
+          "micro_f1_delta_pp": 1.85,
+          "macro_f1_delta_pp": 13.45,
+          "mcnemar_p": 7.333218396948782e-05,
+          "bootstrap_micro_f1_p": 0.0005,
+          "bootstrap_macro_f1_p": 0.0005
+        },
+        "Legal-BERT": {
+          "mcnemar_wins": 23,
+          "mcnemar_losses": 12,
+          "micro_f1_delta_pp": 0.52,
+          "macro_f1_delta_pp": 2.12,
+          "mcnemar_p": 0.08953107893466952,
+          "bootstrap_micro_f1_p": 0.167,
+          "bootstrap_macro_f1_p": 0.366
+        },
+        "RoBERTa-base": {
+          "mcnemar_wins": 28,
+          "mcnemar_losses": 11,
+          "micro_f1_delta_pp": 0.95,
+          "macro_f1_delta_pp": 5.83,
+          "mcnemar_p": 0.009475304279476404,
+          "bootstrap_micro_f1_p": 0.013,
+          "bootstrap_macro_f1_p": 0.004
+        },
+        "BGE-base": {
+          "mcnemar_wins": 14,
+          "mcnemar_losses": 7,
+          "micro_f1_delta_pp": 0.37,
+          "macro_f1_delta_pp": 2.94,
+          "mcnemar_p": 0.18924713134765625,
+          "bootstrap_micro_f1_p": 0.212,
+          "bootstrap_macro_f1_p": 0.06
+        },
+        "Ablation-RawProbAvg": {
+          "mcnemar_wins": 10,
+          "mcnemar_losses": 7,
+          "micro_f1_delta_pp": 0.12,
+          "macro_f1_delta_pp": 1.6,
+          "mcnemar_p": 0.629058837890625,
+          "bootstrap_micro_f1_p": 0.683,
+          "bootstrap_macro_f1_p": 0.383
+        }
+      },
+      "conformal_legal_review": {
+        "alpha_0.10": {
+          "alpha": 0.1,
+          "target_coverage": 0.9,
+          "p_cut_threshold": 0.04353,
+          "unfair_clause_coverage": 0.9032,
+          "unfair_doc_recall": 0.9128,
+          "auto_clear_rate": 0.8494,
+          "auto_clear_safety_rate": 0.989,
+          "avg_flagged_labels": 0.2047
+        },
+        "alpha_0.05": {
+          "alpha": 0.05,
+          "target_coverage": 0.95,
+          "p_cut_threshold": 0.00917,
+          "unfair_clause_coverage": 0.9677,
+          "unfair_doc_recall": 0.9651,
+          "auto_clear_rate": 0.7405,
+          "auto_clear_safety_rate": 0.995,
+          "avg_flagged_labels": 0.4835
+        },
+        "legal_bert_ref_alpha_0.10": {
+          "alpha": 0.1,
+          "target_coverage": 0.9,
+          "p_cut_threshold": 0.09671,
+          "unfair_clause_coverage": 0.8925,
+          "unfair_doc_recall": 0.9128,
+          "auto_clear_rate": 0.8488,
+          "auto_clear_safety_rate": 0.989,
+          "avg_flagged_labels": 0.1942
+        }
+      },
+      "shuffled_label_null": {
+        "micro_f1": 0.8891,
+        "macro_f1": 0.1048,
+        "unfair8_micro_f1": 0.0,
+        "unfair8_macro_f1": 0.0,
+        "accuracy": 0.893,
+        "any_unfair_f1": 0.0,
+        "ece": 0.0021,
+        "brier": 0.01438,
+        "nll": 0.0788,
+        "selective": {
+          "aurc": 0.16338,
+          "acc_at_70": 0.88,
+          "acc_at_80": 0.8849,
+          "acc_at_90": 0.8893,
+          "acc_at_95": 0.8913
+        }
+      },
+      "published_acl2022_reference": {
+        "BERT-base (ACL 2022)": {
+          "micro_f1": 0.956,
+          "macro_f1": 0.813
+        },
+        "RoBERTa-base (ACL 2022)": {
+          "micro_f1": 0.952,
+          "macro_f1": 0.792
+        },
+        "DeBERTa-base (ACL 2022)": {
+          "micro_f1": 0.955,
+          "macro_f1": 0.803
+        },
+        "Longformer (ACL 2022)": {
+          "micro_f1": 0.955,
+          "macro_f1": 0.809
+        },
+        "Legal-BERT (ACL 2022)": {
+          "micro_f1": 0.96,
+          "macro_f1": 0.83
+        },
+        "CaseLaw-BERT (ACL 2022)": {
+          "micro_f1": 0.96,
+          "macro_f1": 0.823
+        }
+      },
+      "elapsed_sec": 7.3
+    },
+    "scotus": {
+      "task_type": "multiclass",
+      "num_classes": 13,
+      "n_train": 5000,
+      "n_val": 1400,
+      "n_test": 1400,
+      "prism_params": {
+        "base_models": [
+          "TFIDF-Linear",
+          "Legal-BERT",
+          "RoBERTa-base",
+          "BGE-base"
+        ],
+        "temps": [
+          1.0,
+          1.2403,
+          1.2669,
+          1.1524
+        ],
+        "weights": [
+          0.4749,
+          0.4114,
+          0.1137,
+          0.0
+        ],
+        "t_pool": 1.0,
+        "thresholds": null
+      },
+      "metrics": {
+        "TFIDF-Linear": {
+          "micro_f1": 0.6993,
+          "macro_f1": 0.5343,
+          "accuracy": 0.6993,
+          "ece": 0.01647,
+          "brier": 0.41253,
+          "nll": 0.88114,
+          "selective": {
+            "aurc": 0.13559,
+            "acc_at_70": 0.8143,
+            "acc_at_80": 0.7795,
+            "acc_at_90": 0.746,
+            "acc_at_95": 0.7203
+          }
+        },
+        "Legal-BERT": {
+          "micro_f1": 0.765,
+          "macro_f1": 0.6587,
+          "accuracy": 0.765,
+          "ece": 0.11388,
+          "brier": 0.37781,
+          "nll": 0.90124,
+          "selective": {
+            "aurc": 0.1126,
+            "acc_at_70": 0.8592,
+            "acc_at_80": 0.8357,
+            "acc_at_90": 0.7984,
+            "acc_at_95": 0.7812
+          }
+        },
+        "RoBERTa-base": {
+          "micro_f1": 0.7229,
+          "macro_f1": 0.6326,
+          "accuracy": 0.7229,
+          "ece": 0.12359,
+          "brier": 0.42969,
+          "nll": 0.99397,
+          "selective": {
+            "aurc": 0.13632,
+            "acc_at_70": 0.8265,
+            "acc_at_80": 0.7937,
+            "acc_at_90": 0.7603,
+            "acc_at_95": 0.7444
+          }
+        },
+        "BGE-base": {
+          "micro_f1": 0.7057,
+          "macro_f1": 0.5648,
+          "accuracy": 0.7057,
+          "ece": 0.10093,
+          "brier": 0.44147,
+          "nll": 0.99172,
+          "selective": {
+            "aurc": 0.1435,
+            "acc_at_70": 0.802,
+            "acc_at_80": 0.7661,
+            "acc_at_90": 0.7373,
+            "acc_at_95": 0.7195
+          }
+        },
+        "Ablation-RawProbAvg": {
+          "micro_f1": 0.7586,
+          "macro_f1": 0.652,
+          "accuracy": 0.7586,
+          "ece": 0.06124,
+          "brier": 0.36327,
+          "nll": 0.79416,
+          "selective": {
+            "aurc": 0.1059,
+            "acc_at_70": 0.8582,
+            "acc_at_80": 0.8214,
+            "acc_at_90": 0.7913,
+            "acc_at_95": 0.7729
+          }
+        },
+        "BW-LEXGLUE-PRISM": {
+          "micro_f1": 0.7686,
+          "macro_f1": 0.6505,
+          "accuracy": 0.7686,
+          "ece": 0.0276,
+          "brier": 0.34004,
+          "nll": 0.74346,
+          "selective": {
+            "aurc": 0.0969,
+            "acc_at_70": 0.8694,
+            "acc_at_80": 0.8393,
+            "acc_at_90": 0.8095,
+            "acc_at_95": 0.7925
+          }
+        }
+      },
+      "prism_fixed_050_ablation": null,
+      "paired_significance_vs_prism": {
+        "TFIDF-Linear": {
+          "mcnemar_wins": 134,
+          "mcnemar_losses": 37,
+          "micro_f1_delta_pp": 6.93,
+          "macro_f1_delta_pp": 11.63,
+          "mcnemar_p": 4.144996068697752e-14,
+          "bootstrap_macro_f1_p": 0.0005
+        },
+        "Legal-BERT": {
+          "mcnemar_wins": 54,
+          "mcnemar_losses": 49,
+          "micro_f1_delta_pp": 0.36,
+          "macro_f1_delta_pp": -0.81,
+          "mcnemar_p": 0.6936859650244834,
+          "bootstrap_macro_f1_p": 0.457
+        },
+        "RoBERTa-base": {
+          "mcnemar_wins": 112,
+          "mcnemar_losses": 48,
+          "micro_f1_delta_pp": 4.57,
+          "macro_f1_delta_pp": 1.8,
+          "mcnemar_p": 4.5091152205446143e-07,
+          "bootstrap_macro_f1_p": 0.282
+        },
+        "BGE-base": {
+          "mcnemar_wins": 142,
+          "mcnemar_losses": 54,
+          "micro_f1_delta_pp": 6.29,
+          "macro_f1_delta_pp": 8.57,
+          "mcnemar_p": 2.5894806368420756e-10,
+          "bootstrap_macro_f1_p": 0.0005
+        },
+        "Ablation-RawProbAvg": {
+          "mcnemar_wins": 55,
+          "mcnemar_losses": 41,
+          "micro_f1_delta_pp": 1.0,
+          "macro_f1_delta_pp": -0.15,
+          "mcnemar_p": 0.1842858728803648,
+          "bootstrap_macro_f1_p": 0.886
+        }
+      },
+      "conformal_legal_review": {
+        "alpha_0.10": {
+          "alpha": 0.1,
+          "target_coverage": 0.9,
+          "empirical_coverage": 0.9107,
+          "min_major_class_coverage": 0.8559,
+          "avg_set_size": 2.22,
+          "singleton_auto_clear_rate": 0.4514,
+          "singleton_auto_clear_acc": 0.913
+        },
+        "alpha_0.05": {
+          "alpha": 0.05,
+          "target_coverage": 0.95,
+          "empirical_coverage": 0.9536,
+          "min_major_class_coverage": 0.8929,
+          "avg_set_size": 3.3721,
+          "singleton_auto_clear_rate": 0.2036,
+          "singleton_auto_clear_acc": 0.9509
+        },
+        "legal_bert_ref_alpha_0.10": {
+          "alpha": 0.1,
+          "target_coverage": 0.9,
+          "empirical_coverage": 0.9,
+          "min_major_class_coverage": 0.6429,
+          "avg_set_size": 2.5857,
+          "singleton_auto_clear_rate": 0.4243,
+          "singleton_auto_clear_acc": 0.9057
+        }
+      },
+      "shuffled_label_null": {
+        "micro_f1": 0.2164,
+        "macro_f1": 0.0652,
+        "accuracy": 0.2164,
+        "ece": 0.04915,
+        "brier": 0.87275,
+        "nll": 2.20835,
+        "selective": {
+          "aurc": 0.81589,
+          "acc_at_70": 0.2102,
+          "acc_at_80": 0.2143,
+          "acc_at_90": 0.2095,
+          "acc_at_95": 0.2135
+        }
+      },
+      "published_acl2022_reference": {
+        "BERT-base (ACL 2022)": {
+          "micro_f1": 0.683,
+          "macro_f1": 0.583
+        },
+        "RoBERTa-base (ACL 2022)": {
+          "micro_f1": 0.716,
+          "macro_f1": 0.62
+        },
+        "DeBERTa-base (ACL 2022)": {
+          "micro_f1": 0.711,
+          "macro_f1": 0.627
+        },
+        "Longformer (ACL 2022)": {
+          "micro_f1": 0.729,
+          "macro_f1": 0.64
+        },
+        "Legal-BERT (ACL 2022)": {
+          "micro_f1": 0.764,
+          "macro_f1": 0.665
+        },
+        "CaseLaw-BERT (ACL 2022)": {
+          "micro_f1": 0.766,
+          "macro_f1": 0.659
+        }
+      },
+      "elapsed_sec": 4.2
+    },
+    "ledgar": {
+      "task_type": "multiclass",
+      "num_classes": 100,
+      "n_train": 59418,
+      "n_val": 10000,
+      "n_test": 10000,
+      "prism_params": {
+        "base_models": [
+          "TFIDF-Linear",
+          "Legal-BERT",
+          "RoBERTa-base",
+          "BGE-base"
+        ],
+        "temps": [
+          1.0839,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "weights": [
+          0.4742,
+          0.3104,
+          0.1043,
+          0.1112
+        ],
+        "t_pool": 1.0,
+        "thresholds": null
+      },
+      "metrics": {
+        "TFIDF-Linear": {
+          "micro_f1": 0.8746,
+          "macro_f1": 0.82,
+          "accuracy": 0.8746,
+          "ece": 0.03558,
+          "brier": 0.19535,
+          "nll": 0.52464,
+          "selective": {
+            "aurc": 0.03174,
+            "acc_at_70": 0.9646,
+            "acc_at_80": 0.9459,
+            "acc_at_90": 0.9192,
+            "acc_at_95": 0.9005
+          }
+        },
+        "Legal-BERT": {
+          "micro_f1": 0.8676,
+          "macro_f1": 0.7924,
+          "accuracy": 0.8676,
+          "ece": 0.01939,
+          "brier": 0.20044,
+          "nll": 0.50434,
+          "selective": {
+            "aurc": 0.03065,
+            "acc_at_70": 0.9621,
+            "acc_at_80": 0.942,
+            "acc_at_90": 0.9134,
+            "acc_at_95": 0.8937
+          }
+        },
+        "RoBERTa-base": {
+          "micro_f1": 0.8621,
+          "macro_f1": 0.7855,
+          "accuracy": 0.8621,
+          "ece": 0.01774,
+          "brier": 0.20862,
+          "nll": 0.52841,
+          "selective": {
+            "aurc": 0.03319,
+            "acc_at_70": 0.9619,
+            "acc_at_80": 0.9395,
+            "acc_at_90": 0.9082,
+            "acc_at_95": 0.8865
+          }
+        },
+        "BGE-base": {
+          "micro_f1": 0.8601,
+          "macro_f1": 0.7795,
+          "accuracy": 0.8601,
+          "ece": 0.01964,
+          "brier": 0.20971,
+          "nll": 0.53213,
+          "selective": {
+            "aurc": 0.03295,
+            "acc_at_70": 0.9609,
+            "acc_at_80": 0.9401,
+            "acc_at_90": 0.9062,
+            "acc_at_95": 0.8847
+          }
+        },
+        "Ablation-RawProbAvg": {
+          "micro_f1": 0.8696,
+          "macro_f1": 0.7956,
+          "accuracy": 0.8696,
+          "ece": 0.01206,
+          "brier": 0.19353,
+          "nll": 0.47703,
+          "selective": {
+            "aurc": 0.0283,
+            "acc_at_70": 0.9673,
+            "acc_at_80": 0.9469,
+            "acc_at_90": 0.9161,
+            "acc_at_95": 0.8949
+          }
+        },
+        "BW-LEXGLUE-PRISM": {
+          "micro_f1": 0.8838,
+          "macro_f1": 0.8207,
+          "accuracy": 0.8838,
+          "ece": 0.01878,
+          "brier": 0.17668,
+          "nll": 0.43975,
+          "selective": {
+            "aurc": 0.02587,
+            "acc_at_70": 0.9731,
+            "acc_at_80": 0.9547,
+            "acc_at_90": 0.9271,
+            "acc_at_95": 0.9098
+          }
+        }
+      },
+      "prism_fixed_050_ablation": null,
+      "paired_significance_vs_prism": {
+        "TFIDF-Linear": {
+          "mcnemar_wins": 240,
+          "mcnemar_losses": 148,
+          "micro_f1_delta_pp": 0.92,
+          "macro_f1_delta_pp": 0.08,
+          "mcnemar_p": 3.476975953706692e-06,
+          "bootstrap_macro_f1_p": 0.714
+        },
+        "Legal-BERT": {
+          "mcnemar_wins": 297,
+          "mcnemar_losses": 135,
+          "micro_f1_delta_pp": 1.62,
+          "macro_f1_delta_pp": 2.83,
+          "mcnemar_p": 4.540292907918352e-15,
+          "bootstrap_macro_f1_p": 0.0005
+        },
+        "RoBERTa-base": {
+          "mcnemar_wins": 360,
+          "mcnemar_losses": 143,
+          "micro_f1_delta_pp": 2.17,
+          "macro_f1_delta_pp": 3.53,
+          "mcnemar_p": 1.266356672143834e-22,
+          "bootstrap_macro_f1_p": 0.0005
+        },
+        "BGE-base": {
+          "mcnemar_wins": 377,
+          "mcnemar_losses": 140,
+          "micro_f1_delta_pp": 2.37,
+          "macro_f1_delta_pp": 4.12,
+          "mcnemar_p": 3.982312439432476e-26,
+          "bootstrap_macro_f1_p": 0.0005
+        },
+        "Ablation-RawProbAvg": {
+          "mcnemar_wins": 248,
+          "mcnemar_losses": 106,
+          "micro_f1_delta_pp": 1.42,
+          "macro_f1_delta_pp": 2.51,
+          "mcnemar_p": 3.020458640684275e-14,
+          "bootstrap_macro_f1_p": 0.0005
+        }
+      },
+      "conformal_legal_review": {
+        "alpha_0.10": {
+          "alpha": 0.1,
+          "target_coverage": 0.9,
+          "empirical_coverage": 0.9115,
+          "min_major_class_coverage": 0.7609,
+          "avg_set_size": 2.2188,
+          "singleton_auto_clear_rate": 0.5015,
+          "singleton_auto_clear_acc": 0.9677
+        },
+        "alpha_0.05": {
+          "alpha": 0.05,
+          "target_coverage": 0.95,
+          "empirical_coverage": 0.9642,
+          "min_major_class_coverage": 0.85,
+          "avg_set_size": 5.6881,
+          "singleton_auto_clear_rate": 0.1056,
+          "singleton_auto_clear_acc": 0.9934
+        },
+        "legal_bert_ref_alpha_0.10": {
+          "alpha": 0.1,
+          "target_coverage": 0.9,
+          "empirical_coverage": 0.9154,
+          "min_major_class_coverage": 0.7586,
+          "avg_set_size": 2.6007,
+          "singleton_auto_clear_rate": 0.3199,
+          "singleton_auto_clear_acc": 0.9772
+        }
+      },
+      "shuffled_label_null": {
+        "micro_f1": 0.0493,
+        "macro_f1": 0.0073,
+        "accuracy": 0.0493,
+        "ece": 0.04285,
+        "brier": 0.99033,
+        "nll": 4.51801,
+        "selective": {
+          "aurc": 0.94475,
+          "acc_at_70": 0.0547,
+          "acc_at_80": 0.052,
+          "acc_at_90": 0.0507,
+          "acc_at_95": 0.0503
+        }
+      },
+      "published_acl2022_reference": {
+        "BERT-base (ACL 2022)": {
+          "micro_f1": 0.876,
+          "macro_f1": 0.818
+        },
+        "RoBERTa-base (ACL 2022)": {
+          "micro_f1": 0.879,
+          "macro_f1": 0.823
+        },
+        "DeBERTa-base (ACL 2022)": {
+          "micro_f1": 0.882,
+          "macro_f1": 0.831
+        },
+        "Longformer (ACL 2022)": {
+          "micro_f1": 0.882,
+          "macro_f1": 0.83
+        },
+        "Legal-BERT (ACL 2022)": {
+          "micro_f1": 0.882,
+          "macro_f1": 0.83
+        },
+        "CaseLaw-BERT (ACL 2022)": {
+          "micro_f1": 0.883,
+          "macro_f1": 0.83
+        }
+      },
+      "elapsed_sec": 16.2
+    }
+  },
+  "macro_aggregate": {
+    "TFIDF-Linear": {
+      "mean_micro_f1": 0.8398,
+      "mean_macro_f1": 0.6929,
+      "mean_ece": 0.01836,
+      "mean_brier": 0.20465,
+      "mean_acc_at_80": 0.9069,
+      "mean_aurc": 0.05763
+    },
+    "Legal-BERT": {
+      "mean_micro_f1": 0.8637,
+      "mean_macro_f1": 0.7629,
+      "mean_ece": 0.0459,
+      "mean_brier": 0.19432,
+      "mean_acc_at_80": 0.9233,
+      "mean_aurc": 0.04979
+    },
+    "RoBERTa-base": {
+      "mean_micro_f1": 0.8464,
+      "mean_macro_f1": 0.7396,
+      "mean_ece": 0.04828,
+      "mean_brier": 0.2146,
+      "mean_acc_at_80": 0.908,
+      "mean_aurc": 0.05886
+    },
+    "BGE-base": {
+      "mean_micro_f1": 0.842,
+      "mean_macro_f1": 0.7246,
+      "mean_ece": 0.04094,
+      "mean_brier": 0.2187,
+      "mean_acc_at_80": 0.899,
+      "mean_aurc": 0.06153
+    },
+    "Ablation-RawProbAvg": {
+      "mean_micro_f1": 0.8636,
+      "mean_macro_f1": 0.7635,
+      "mean_ece": 0.0255,
+      "mean_brier": 0.18708,
+      "mean_acc_at_80": 0.9204,
+      "mean_aurc": 0.04654
+    },
+    "BW-LEXGLUE-PRISM": {
+      "mean_micro_f1": 0.8721,
+      "mean_macro_f1": 0.7767,
+      "mean_ece": 0.01626,
+      "mean_brier": 0.17368,
+      "mean_acc_at_80": 0.9293,
+      "mean_aurc": 0.0422
+    }
+  },
+  "total_elapsed_sec": 27.9
+}

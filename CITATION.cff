@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use BW-LEXGLUE-PRISM or its verification suite, please cite this work."
+title: "BW-LEXGLUE-PRISM: Multi-Backbone Commercial Contract, EU Consumer Unfair-Clause, and Appellate Legal Intelligence with Finite-Sample Conformal Legal-Review Governance"
+type: software
+authors:
+  - family-names: Aslam
+    given-names: Deen
+    affiliation: "BespokeWorks AI Ltd, Birmingham, United Kingdom"
+  - family-names: Coleman
+    given-names: Theo
+    affiliation: "BespokeWorks AI Ltd, Birmingham, United Kingdom"
+date-released: "2026-12-27"
+url: "https://github.com/c1theo/BW-LEXGLUE-PRISM"
+repository-code: "https://github.com/c1theo/BW-LEXGLUE-PRISM"
+license: MIT
+keywords:
+  - lexglue
+  - legal-ai
+  - legal-bert
+  - unfair-tos
+  - ledgar
+  - scotus
+  - conformal-prediction
+  - calibration
